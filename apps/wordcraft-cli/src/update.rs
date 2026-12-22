@@ -32,7 +32,7 @@ use serde_json::Value;
 
 use crate::Failure;
 
-const USAGE: &str = "\
+pub(crate) const USAGE: &str = "\
 wordcraft-cli update — check for and install updates (Gitee manifest first)
 
 USAGE:

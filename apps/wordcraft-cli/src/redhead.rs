@@ -23,6 +23,14 @@
 use wordcraft_doc::props::{Align, Border, BorderStyle, LineSpacing, TextColor};
 use wordcraft_doc::{CharProps, Document, Paragraph, Rgb, SectionProps};
 
+pub(crate) const USAGE: &str = "\
+wordcraft-cli redhead [out.docx] [--org 机关名] [--docno 文号] [--fenhao 份号]
+                      [--secret 密级] [--urgency 紧急] [--issuer 签发人]
+                      [--title 标题] [--pdf <out.pdf>]
+
+Writes a GB/T 9704-2012 红头 (letterhead) as a .docx; --pdf also writes a PDF.
+At least --org or --docno is needed (otherwise it is not a 红头).";
+
 /// GB/T 9704 版心（A4，上 37 / 下 35 / 左 28 / 右 26 mm），红头必须装进这个盒子。
 const MM: f32 = 72.0 / 25.4;
 

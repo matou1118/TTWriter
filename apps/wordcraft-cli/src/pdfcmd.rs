@@ -8,7 +8,7 @@ use wordcraft_pdfedit::Pdf;
 
 use crate::Failure;
 
-const USAGE: &str = "\
+pub(crate) const USAGE: &str = "\
 wordcraft-cli pdf — PDF page operations (no document model involved)
 
 USAGE:
@@ -138,6 +138,7 @@ pub fn run(args: &[String]) -> Result<(), Failure> {
                     alt: img_path.clone(),
                     float: Default::default(),
                     crop: [0.0; 4],
+                    fx: Default::default(),
                     ole: None,
                 };
                 let mut p = wordcraft_doc::Paragraph::new();

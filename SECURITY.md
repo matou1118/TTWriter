@@ -29,9 +29,22 @@
 - 单纯「排版和 Microsoft Word 不完全一致」——那是兼容性问题，请走普通 Issue。
 - 缺少代码签名、缺少公证（notarization）等发布流程问题——也走普通 Issue。
 
+## Scope（范围）
+
+In scope: anything that lets a document, file, command, MCP or control-channel request, or network
+response read or write files it shouldn't, run code, leak data, or crash the app and lose the user's
+work. Crashes from hostile input count, because this project treats every panic as a bug
+(see [Never crash](AGENTS.md)).
+
 ## 上游
 
-本仓库是 [WordCraft](https://github.com/storytold/wordcraft) 的中文发行版，绝大部分代码来自上游。如果问题在**解析、排版、渲染引擎**里（也就是我们的补丁之外），除了报告给我们，也请一并报告给上游 `storytold/wordcraft`，让所有用户都受益。我们的补丁只有两处：中文字数统计与 `w:lang/@w:eastAsia` 读写。
+本仓库是 [WordCraft](https://github.com/storytold/wordcraft) 的中文发行版，绝大部分代码来自上游。
+如果问题在**解析、排版、渲染引擎**里，除了报告给我们，也请一并报告给上游 `storytold/wordcraft`，
+让所有用户都受益。
+
+我们早先的两处补丁（中文字数统计与 `w:lang/@w:eastAsia` 读写）**已被上游合并**，现在不再是本
+分叉的差异。目前我们相对上游的改动集中在中文层：中文校对、拼音排序、简繁转换、中文模板与文档
+技能、以及打包与分发。
 
 ## 支持范围
 

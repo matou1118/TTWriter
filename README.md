@@ -4,7 +4,7 @@
 
 <h1 align="center">蜻蜓文档 TTWriter</h1>
 <p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.wordcraft.png" width="128" height="128" alt="WordCraft icon: a document page and pen on a blue tile">
+  <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.wordcraft.png" width="128" height="128" alt="TTWriter">
 </p>
 
 <h1 align="center">WordCraft</h1>
@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://www.ttread.cn"><img alt="Homepage www.ttread.cn" src="https://img.shields.io/badge/homepage-www.ttread.cn-b33420?style=flat-square"></a>
-  <a href="https://github.com/storytold/wordcraft"><img alt="Based on WordCraft" src="https://img.shields.io/badge/based%20on-WordCraft%20v0.9.0-0d9488?style=flat-square"></a>
+  <a href="https://github.com/storytold/wordcraft"><img alt="Based on WordCraft" src="https://img.shields.io/badge/based%20on-WordCraft%20v0.21.0-0d9488?style=flat-square"></a>
   <img alt="Written in Rust" src="https://img.shields.io/badge/written%20in-Rust-2b47b5?style=flat-square&logo=rust&logoColor=white">
   <img alt="Runs on macOS, Windows, Linux, BSD and the web" src="https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20BSD%20%C2%B7%20Web-3b5bdb?style=flat-square">
   <img alt="UI: Simplified Chinese" src="https://img.shields.io/badge/UI-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-2b47b5?style=flat-square">
@@ -158,7 +158,7 @@ wordcraft-cli run --file draft.docx --script presets/zh-gongwen.json --save out.
 
 ## What changed relative to upstream
 
-The baseline is WordCraft **v0.9.0**. Changes fall into two groups, both described in
+The baseline is WordCraft **v0.21.0**. Changes fall into two groups, both described in
 [`OPEN-SOURCE-STRATEGY.md`](OPEN-SOURCE-STRATEGY.md).
 
 **Offered upstream** (prepared as PRs; patches in [`upstream-prs/`](upstream-prs/))
@@ -175,7 +175,7 @@ The baseline is WordCraft **v0.9.0**. Changes fall into two groups, both describ
 | **References** | Table of contents, footnotes and endnotes, citations and bibliography (APA, MLA, Chicago, IEEE), captions, table of figures, cross-references, index, table of authorities |
 | **Review** | Spelling and grammar with suggestions (English and Polish, by each run's language), thesaurus, word count, comments in margin balloons or a pane, track changes, accept/reject, compare documents, restrict editing, accessibility checker, document inspector |
 | **Mailings** | Mail merge from CSV, merge fields, address block, greeting line, rules, preview, finish to a document; envelopes and labels |
-| **View** | Print layout, web layout, draft, read mode, focus, zoom, one/multiple pages, page width, Navigation pane, rulers, gridlines, dark mode; interface in English, 简体中文, 繁體中文, 日本語, Português (Brasil), Español, Українська, Српски / Srpski, Eesti, Türkçe, Русский, Italiano, Deutsch, Polski, Čeština, Magyar, Français, Български, Tiếng Việt, 한국어, Svenska, Hrvatski or Slovenščina (follows the system language by default) |
+| **View** | Print layout, web layout, draft, read mode, focus, zoom, one/multiple pages, page width, Navigation pane, rulers, gridlines, dark mode; interface in English, 简体中文, 繁體中文, 日本語, Português (Brasil), Español, Українська, Српски / Srpski, Eesti, Türkçe, Русский, Italiano, Deutsch, Polski, Čeština, Magyar, Français, Български, Tiếng Việt, 한국어, Svenska, Hrvatski, Nederlands, Dansk, Română, العربية (mirrored) Slovenščina or Bosanski (follows the system language by default) |
 | **Files** | .docx read/write, legacy 97-2003 .doc import, PDF export, .odt, .rtf, .html, .md, .tex, .txt import/export, page images |
 
 1. **Count Chinese characters as words** — a run of Chinese used to be split on spaces and counted,
@@ -213,9 +213,9 @@ Known limits, documented in the skills rather than hidden:
 This is a **thin distribution**: divergence from upstream is kept small, and generic improvements go
 upstream as PRs.
 
-- The repository holds the **complete upstream source** plus our patches. Merging upstream is easy:
-  there are only two patches, both inside small functions, and both `git apply --check` clean against
-  v0.9.0.
+- The repository holds the **complete upstream source** plus our patches. Merging upstream is a
+  normal git merge: our changes stay small and in identifiable places, re-applied at each upstream
+  sync.
 - **Internal identifiers are unchanged** — crate and binary names, config directories, the bundle id
   `ai.storyteller.wordcraft`. Only the *displayed* name differs: the window title, the About box, the
   `.exe`'s properties, the installer entries — about twenty-five lines in all. That keeps syncing

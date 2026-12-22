@@ -15,7 +15,7 @@ pub struct Preset {
 }
 
 pub const PRESETS: &[Preset] = &[
-    Preset { label: "公文（国标 9704）", json: include_str!("../../../presets/zh-gongwen.json") },
+    Preset { label: "公文(国标 9704)", json: include_str!("../../../presets/zh-gongwen.json") },
     Preset { label: "论文", json: include_str!("../../../presets/zh-thesis.json") },
     Preset { label: "法律文书", json: include_str!("../../../presets/zh-legal.json") },
     Preset { label: "通用中文", json: include_str!("../../../presets/zh-general.json") },
@@ -29,7 +29,7 @@ pub fn apply(app: &mut WordApp, preset: &Preset) {
     let parsed: Value = match serde_json::from_str(preset.json) {
         Ok(v) => v,
         Err(e) => {
-            app.status(format!("{} 预设解析失败（{e}）", preset.label));
+            app.status(format!("{} 预设解析失败({e})", preset.label));
             return;
         }
     };
@@ -41,7 +41,7 @@ pub fn apply(app: &mut WordApp, preset: &Preset) {
         let Some(id) = c.get("command").and_then(Value::as_str) else { continue };
         let params = c.get("params").cloned().unwrap_or(Value::Null);
         if let Err(e) = app.run(id, params) {
-            app.status(format!("{} {id} 失败（{e}）", preset.label));
+            app.status(format!("{} {id} 失败({e})", preset.label));
             return;
         }
     }

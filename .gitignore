@@ -3,7 +3,10 @@ plan/
 /target
 /dist
 /_site/
-/corpus
+/corpus/*
+!/corpus/docx/
+/corpus/docx/*
+!/corpus/docx/README.md
 /log
 .DS_Store
 /.claude/
@@ -12,9 +15,12 @@ plan/
 /apps/wordcraft-web/target-gnu/
 /craft-fonts/
 
-skills/*/scripts/__pycache__/
-
 # tool preferences (local only)
 .opencode/
 
 /cdn-shards/
+
+/.nightly-tools
+/.nightly-input
+/craft-i18n
+__pycache__/

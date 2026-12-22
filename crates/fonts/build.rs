@@ -59,15 +59,13 @@ fn craft_fonts(dir: &std::path::Path) -> Result<(String, Vec<String>), String> {
             return Err(format!("malformed manifest line: {line}"));
         };
         // Web (wasm32) size budget: the interface faces for the locales this edition serves.
-        // Hans (Simplified Chinese) Regular/Bold is non-negotiable - the primary audience;
-        // without an embedded Hans face the Chinese menus are tofu boxes. Georgian rides
-        // along (about 230 KB, upstream's #3888 pick); the Japanese UI face stays only if the
-        // manifest offers it within budget. Document fonts stay native-only.
-        if wasm
-            && !scripts.split(',').any(|s| s.trim() == "Geor")
-            && !(*family == "BIZ UDPGothic" && *style == "Regular")
-            && !scripts.split(',').any(|s| s.trim() == "Hans" && (*style == "Regular" || *style == "Bold"))
-        {
+        // Arabic and Georgian interface faces are small, so the web build keeps them too. Hans
+        // (Simplified Chinese) Regular/Bold is non-negotiable - the primary audience; without an
+        // embedded Hans face the Chinese menus are tofu boxes. The Japanese UI face stays only if
+        // the manifest offers it within budget. Document fonts stay native-only.
+        let small_ui_face = scripts.split(',').any(|s| matches!(s.trim(), "Arab" | "Geor"));
+        let hans_ui_face = scripts.split(',').any(|s| s.trim() == "Hans") && (*style == "Regular" || *style == "Bold");
+        if wasm && !small_ui_face && !hans_ui_face && !(*family == "BIZ UDPGothic" && *style == "Regular") {
             continue;
         }
         // 文档字体（仿宋/楷体）体积大，只进 native，不进 wasm —— 网页版文档里指定这些

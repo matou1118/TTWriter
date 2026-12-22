@@ -1,0 +1,13 @@
+[package]
+name = "wordcraft-proof-cn"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Chinese proofing for WordCraft: repeated CJK characters and spacing around CJK punctuation, on top of craft-libs' craft-proof"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+wordcraft-proof = { workspace = true }

@@ -13,10 +13,10 @@
 //! Editing decks back into `.pptx` is not this crate's job — the family's presentation app
 //! (DeckCraft) owns that. This is the read path only.
 
-use wordcraft_doc::SectionProps;
+use craft_wordmodel::SectionProps;
 
 use crate::model::{FBlock, Flow, Img, Inline, Kind, Meta, Para};
-use crate::sheet::{Ev, Package, Rel, attr, dir_of, relationships, rels_of, walk};
+use crate::pkg::{Ev, Package, Rel, attr, dir_of, relationships, rels_of, walk};
 
 /// A slide's own notes part, and its pictures, collected under caps.
 const MAX_SLIDES: usize = 500;
@@ -211,7 +211,7 @@ fn slide_shapes(pkg: &mut Package<'_>, path: &str) -> Result<(Vec<ShapeText>, Ve
                         if let Some(p) = para.as_mut()
                             && let Some(l) = attr(e, b"lvl").and_then(|v| v.parse::<u8>().ok())
                         {
-                            p.list = Some(crate::model::ListInfo { ordered: false, level: l.min(8), start: 1 });
+                            p.list = Some(crate::model::ListInfo { ordered: false, level: l.min(8), start: 1, ..Default::default() });
                         }
                     }
                     b"rPr" if in_text || para.is_some() => {
@@ -334,7 +334,7 @@ fn slide_into(pkg: &mut Package<'_>, flow: &mut Flow, index: usize, slide: &str)
     // The slide's pictures, after its text, each on its own paragraph.
     for m in &media {
         if let Some((bytes, ext)) = read_media(pkg, m) {
-            let img = Img { data: bytes.into(), ext, w: 0.0, h: 0.0, alt: String::new() };
+            let img = Img { data: bytes.into(), ext, w: 0.0, h: 0.0, alt: String::new(), float: None, object: None, crop: [0.0; 4], link: None };
             let mut p = Para::new(Kind::Normal);
             p.inlines.push(Inline::Image(img));
             flow.blocks.push(FBlock::Para(p));
